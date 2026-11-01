@@ -111,7 +111,7 @@ def piede(su):
     <div class="piede__griglia">
       <div>
         <img class="piede__logo" src="{su}assets/loghi/arsdocendi-chiaro-solo-nome.svg" alt="Ars Docendi" width="156" height="44">
-        <p class="piede__testo">Ente accreditato MIUR per la formazione del personale scolastico.</p>
+        <p class="piede__testo">Formazione per la scuola.</p>
       </div>
       <div>
         <h2>Ars Docendi</h2>
