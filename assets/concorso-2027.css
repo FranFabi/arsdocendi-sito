@@ -1,0 +1,227 @@
+/* Pagina di vendita «Concorso docenti 2027», versione 2. Foglio a sé: non carica sito.css.
+   Verde bosco e giallo evidenziatore; dove si compra è sempre giallo con il pulsante scuro. */
+
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/BricolageGrotesque-titoli.woff2") format("woff2");font-weight:500 800;font-stretch:75% 100%;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url("fonts/SourceSerif4-Semibold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("fonts/AtkinsonHyperlegibleNext-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("fonts/AtkinsonHyperlegibleNext-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+
+:root{
+  --bosco:#12261D;--bosco-2:#1E3B30;--foglio:#FCFCF7;--foglio-2:#F1F1E7;--rigo:#D5DDD6;
+  --inchiostro:#16221C;--grigio:#4C5650;--chiaro:#D3DED6;
+  --rame:#B14F27;--evid:#FFE14F;--evid-scuro:#F2CD1D;
+  --titoli:"Bricolage Grotesque","Atkinson Hyperlegible Next",system-ui,sans-serif;
+  --serif:"Source Serif 4",Georgia,serif;
+  --testo:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --lato:20px;--largo:1200px;
+}
+@media (min-width:900px){:root{--lato:48px}}
+:root{--bordo:max(var(--lato),calc((100vw - var(--largo))/2))}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--foglio);color:var(--inchiostro);font:400 18px/1.5 var(--testo);overflow-x:hidden}
+img,video{max-width:100%;height:auto;display:block}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-underline-offset:.18em}
+s{text-decoration-color:var(--rame);text-decoration-thickness:.12em}
+:focus-visible{outline:3px solid var(--rame);outline-offset:3px}
+.capo :focus-visible,.primo__testo>:not(.compra) :focus-visible,.sera :focus-visible,.orale :focus-visible,.fondo :focus-visible{outline-color:var(--evid)}
+[hidden]{display:none!important}
+.nascosto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.salta{position:absolute;left:-9999px;top:8px;z-index:60;background:var(--evid);color:var(--inchiostro);padding:10px 16px;font-weight:700}
+.salta:focus{left:12px}
+h1,h2{font-family:var(--titoli);font-weight:800;font-stretch:78%;letter-spacing:-.015em;line-height:.96;text-wrap:balance}
+h2{font-size:clamp(36px,5.2vw,68px)}
+p{text-wrap:pretty}
+.piccolo{font-size:14px;color:var(--grigio)}
+.filmato{width:100%;background:#0B1711;aspect-ratio:16/9;border-radius:4px}
+
+.schermo{position:relative;border:3px solid var(--evid);border-radius:6px;box-shadow:0 30px 60px -30px #000;background:#0B1711}
+.schermo .filmato{border-radius:3px}
+.schermo__via{position:absolute;left:50%;top:84%;translate:-50% -50%;display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:10px 24px 10px 18px;background:var(--evid);color:var(--inchiostro);border:0;border-radius:40px;font:800 clamp(18px,1.8vw,23px)/1 var(--titoli);font-stretch:88%;cursor:pointer;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.schermo__via::before{content:"";border-left:20px solid var(--inchiostro);border-top:12px solid transparent;border-bottom:12px solid transparent}
+.schermo__via:hover{background:#fff}
+
+/* ---------- Testata ---------- */
+.capo{background:var(--bosco);display:flex;align-items:center;justify-content:space-between;padding:12px var(--bordo) 0}
+.capo img{height:32px;width:auto}
+.capo__accedi{color:var(--chiaro);font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+
+/* ---------- Dove si compra ---------- */
+.compra{background:var(--evid);color:var(--inchiostro);padding:16px 16px 14px;border-radius:6px;display:grid;gap:8px}
+.compra__prezzo{display:flex;align-items:flex-start;gap:12px;line-height:.85}
+.compra__prezzo s{font:700 clamp(22px,2.4vw,32px)/1 var(--titoli);margin-top:4px;white-space:nowrap}
+.compra__prezzo b{font:800 clamp(64px,7.4vw,104px)/.82 var(--titoli);font-stretch:75%;letter-spacing:-.03em;white-space:nowrap}
+.compra__fino{font-weight:700;font-size:16px;line-height:1.25}
+.conto{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.conto div{background:var(--bosco);color:var(--foglio);padding:8px 2px 7px;text-align:center;border-radius:3px}
+.conto b{display:block;font:800 clamp(38px,4.6vw,60px)/.95 var(--titoli);font-stretch:80%;font-variant-numeric:tabular-nums;color:var(--evid)}
+.conto span{font-size:12px;letter-spacing:.02em}
+.compra__bottone{display:flex;align-items:center;justify-content:center;min-height:64px;padding:10px 18px;background:var(--bosco);color:var(--evid);font:800 clamp(23px,2.6vw,32px)/1.05 var(--titoli);font-stretch:85%;text-decoration:none;text-align:center;border-radius:4px;transition:background .15s,transform .15s}
+.compra__bottone:hover{background:#000}
+.compra__bottone:active{transform:translateY(2px)}
+.compra__nota{font-size:14px;line-height:1.3;text-align:center}
+
+/* La striscia che torna dopo ogni sezione */
+.striscia{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;background:var(--evid);color:var(--inchiostro);padding:10px 10px 10px 18px;border-radius:6px;margin-top:28px;max-width:640px}
+.striscia__prezzo{font-size:17px;white-space:nowrap}
+.striscia__prezzo b{font:800 34px/1 var(--titoli);font-stretch:80%}
+.striscia__conto{font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;flex:1;min-width:9.5em}
+.striscia__bottone{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 24px;background:var(--bosco);color:var(--evid);font:800 22px/1 var(--titoli);font-stretch:88%;text-decoration:none;border-radius:4px;margin-left:auto}
+.striscia__bottone:hover{background:#000}
+@media (max-width:480px){.striscia__bottone{flex:1 1 100%}}
+
+/* ---------- 0. Prima schermata ---------- */
+.primo{background:var(--bosco);color:var(--foglio);padding:10px var(--bordo) 36px;display:grid;gap:28px}
+.primo__chi{font-size:13.5px;line-height:1.3;color:var(--chiaro)}
+.primo h1{font-size:clamp(40px,4.5vw,66px);margin:8px 0 12px}
+.primo h1 span{color:var(--evid);display:block}
+.primo__dentro{font-size:clamp(16px,1.5vw,20px);line-height:1.38;color:#EEF2EE;max-width:33em;margin-bottom:14px}
+.primo__dentro strong{color:var(--evid);font-weight:700}
+.primo__prodotto{position:relative;align-self:center;padding-bottom:30%}
+.primo__quiz,.primo__voto{position:absolute;border-radius:4px;box-shadow:0 18px 40px -18px #000}
+.primo__quiz{left:-3%;bottom:6%;width:74%;rotate:-3deg}
+.primo__voto{right:-1%;bottom:0;width:27%;rotate:4deg;aspect-ratio:780/1040;object-fit:cover;object-position:top}
+@media (min-width:980px){
+  .primo{grid-template-columns:minmax(0,6.3fr) minmax(0,5.7fr);column-gap:56px;padding-top:8px;padding-bottom:40px;align-items:center}
+  .compra{max-width:560px;padding:18px 20px 16px}
+  .primo .compra{grid-template-columns:auto 1fr;column-gap:22px;align-items:center}
+  .primo .conto,.primo .compra__bottone,.primo .compra__nota{grid-column:1/-1}
+  .primo .compra__fino{font-size:18px}
+}
+@media (min-width:980px) and (max-height:820px){.primo h1{font-size:clamp(38px,3.8vw,52px)}.primo .conto b{font-size:44px}}
+
+/* ---------- 1. La sera ---------- */
+.sera{position:relative;background:var(--bosco);color:var(--foglio);display:grid}
+.sera>img{grid-area:1/1;width:100%;height:100%;min-height:560px;object-fit:cover;object-position:60% 50%}
+.sera::after{content:"";grid-area:1/1;background:linear-gradient(90deg,rgba(18,38,29,.96) 0%,rgba(18,38,29,.86) 45%,rgba(18,38,29,.25) 100%)}
+.sera__testo{grid-area:1/1;z-index:1;align-self:center;padding:64px var(--bordo);display:grid;gap:18px}
+.sera__testo>*{max-width:720px}
+.sera__testo p:not(.striscia){font-size:clamp(19px,1.7vw,22px);line-height:1.45}
+@media (max-width:700px){.sera::after{background:rgba(18,38,29,.88)}}
+
+/* ---------- 2. I punti ---------- */
+.punti{padding:72px var(--bordo)}
+.punti__lista{margin-top:28px;border-top:3px solid var(--inchiostro)}
+.punti__lista li{display:grid;gap:14px;padding:24px 0;border-bottom:1px solid var(--inchiostro)}
+.punti__n{font:800 clamp(72px,7.4vw,108px)/.8 var(--titoli);font-stretch:75%;letter-spacing:-.03em;justify-self:start;background:linear-gradient(transparent 38%,var(--evid) 38% 94%,transparent 94%);padding:0 .06em}
+.punti__quanto{display:flex;align-items:baseline;gap:12px;white-space:nowrap}
+.punti__quanto span{font:800 clamp(28px,3vw,42px)/1 var(--titoli);font-stretch:84%}
+.punti h3{font:800 clamp(25px,2.6vw,36px)/1.04 var(--titoli);font-stretch:84%;letter-spacing:-.01em;text-wrap:balance;margin-bottom:8px}
+.punti__lista img{width:100%;height:190px;object-fit:cover;object-position:left top;border:1px solid var(--rigo);border-radius:4px;box-shadow:0 14px 30px -22px rgba(18,38,29,.7)}
+@media (min-width:980px){
+  .punti{padding-top:104px;padding-bottom:96px}
+  .punti__lista li{grid-template-columns:370px minmax(0,1fr) 360px;column-gap:40px;align-items:center;padding:30px 0}
+  .punti__lista img{height:170px}
+}
+
+/* ---------- 3. Le 42 lezioni ---------- */
+.lezioni{background:var(--foglio-2);padding:72px var(--bordo)}
+.lezioni__testa{display:grid;gap:18px;margin-bottom:26px}
+.lezioni h2{max-width:15em}
+.lezioni__tutte{justify-self:start;min-height:48px;padding:8px 18px;background:none;border:2.5px solid var(--inchiostro);border-radius:4px;color:var(--inchiostro);font:800 19px/1 var(--titoli);font-stretch:90%;cursor:pointer}
+.lezioni__tutte:hover{background:var(--inchiostro);color:var(--foglio-2)}
+.lezioni__moduli{display:grid;gap:8px;align-items:start}
+.modulo{background:var(--foglio);border:1.5px solid var(--inchiostro);border-radius:4px}
+.modulo summary{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:8px;padding:10px 12px;min-height:56px;cursor:pointer;list-style:none}
+.modulo summary::-webkit-details-marker{display:none}
+.modulo summary>b{font:800 30px/1 var(--titoli);color:var(--rame)}
+.modulo__nome{font:800 19px/1.08 var(--titoli);font-stretch:88%}
+.modulo__conto{font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.modulo__conto::after{content:"+";display:grid;place-items:center;width:30px;height:30px;background:var(--evid);border-radius:50%;font:800 22px/1 var(--titoli)}
+.modulo[open] .modulo__conto::after{content:"−";background:var(--inchiostro);color:var(--evid)}
+.modulo summary:hover{background:var(--evid)}
+.modulo ol{padding:2px 12px 10px}
+.modulo ol li{display:grid;grid-template-columns:34px 1fr auto;gap:8px;padding:7px 0;border-top:1px solid var(--rigo);font-size:16px;line-height:1.3}
+.modulo ol b{font:700 15px/1.4 var(--titoli);font-variant-numeric:tabular-nums}
+.modulo ol i{font-style:normal;font-size:13px;color:var(--grigio);white-space:nowrap;line-height:1.6}
+@media (min-width:760px){.lezioni__moduli{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:980px){
+  .lezioni{padding-top:104px;padding-bottom:96px}
+  .lezioni__testa{grid-template-columns:1fr auto;align-items:end}
+  .lezioni__moduli{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+}
+
+/* ---------- 4. Orale e inglese ---------- */
+.orale{background:var(--bosco);color:var(--foglio);padding:72px var(--bordo);display:grid;gap:32px}
+.orale h2 span{color:var(--evid)}
+.orale__testo{display:grid;gap:18px;align-content:center}
+.orale__testo p:not(.striscia){font-size:clamp(18px,1.6vw,21px)}
+.orale .schermo{align-self:center}
+@media (min-width:980px){.orale{grid-template-columns:minmax(0,5.6fr) minmax(0,6.4fr);gap:56px;padding-top:104px;padding-bottom:104px}.orale h2{font-size:clamp(36px,4.3vw,58px)}}
+
+/* ---------- 5. Il confronto ---------- */
+.confronto{padding:72px var(--bordo)}
+.tabella{width:100%;max-width:920px;border-collapse:collapse;margin:28px 0 10px}
+.tabella thead th{font:800 clamp(19px,2.2vw,28px)/1 var(--titoli);font-stretch:85%;text-align:left;padding:12px 14px}
+.tabella thead th:nth-child(2){background:var(--evid);border-radius:6px 6px 0 0}
+.tabella thead th:nth-child(3){color:var(--grigio)}
+.tabella tbody th{font:700 clamp(16px,1.6vw,19px)/1.2 var(--testo);text-align:left;padding:14px 14px 14px 0;width:36%}
+.tabella td{padding:14px;width:32%;font-size:clamp(15px,1.6vw,19px);line-height:1.2}
+.tabella td:nth-of-type(1){background:var(--evid);font-weight:700}
+.tabella td:nth-of-type(1)::before{content:"✓ ";font-weight:700;color:var(--bosco)}
+.tabella td:nth-of-type(2){color:var(--grigio)}
+.tabella tbody tr{border-top:1px solid var(--inchiostro)}
+@media (max-width:640px){
+  .tabella thead tr,.tabella tbody tr{display:grid;grid-template-columns:1fr 1fr}
+  .tabella thead th:first-child{display:none}
+  .tabella tbody th{grid-column:1/-1;width:auto;padding:12px 0 6px}
+  .tabella td{width:auto;padding:10px 12px}
+}
+@media (min-width:980px){.confronto{padding-top:104px;padding-bottom:88px}}
+
+/* ---------- 6. Cosa non c'è ---------- */
+.manca{background:var(--foglio-2);padding:56px var(--bordo)}
+.manca h2{font-size:clamp(30px,3.6vw,46px)}
+.manca ul{margin-top:18px;display:grid;gap:10px;max-width:920px}
+.manca li{position:relative;padding-left:34px;font-size:19px}
+.manca li::before,.manca li::after{content:"";position:absolute;left:2px;top:12px;width:20px;height:3px;background:var(--rame);border-radius:2px;rotate:45deg}
+.manca li::after{rotate:-45deg}
+@media (min-width:980px){.manca ul{grid-template-columns:1fr 1fr;gap:12px 40px}}
+
+/* ---------- Per chi è ---------- */
+.chi{padding:72px var(--bordo)}
+.chi dl{margin-top:26px;display:grid;gap:26px}
+.chi dl div{border-top:3px solid var(--inchiostro);padding-top:14px;display:grid;gap:8px;align-content:start}
+.chi dd{margin:0}
+.chi dt{font:800 clamp(25px,2.4vw,32px)/1.05 var(--titoli);font-stretch:84%}
+.chi dt small{font:400 16px/1.2 var(--testo)}
+@media (min-width:980px){.chi dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}}
+
+/* ---------- 7. L'offerta ---------- */
+.offerta{background:var(--evid);padding:64px var(--bordo) 72px;display:grid;gap:32px}
+.offerta__lista{margin-top:22px;border-top:3px solid var(--inchiostro)}
+.offerta__lista li{position:relative;padding:11px 0 11px 34px;border-bottom:1px solid var(--inchiostro);font-weight:700;font-size:19px;line-height:1.25}
+.offerta__lista li::before{content:"✓";position:absolute;left:2px;top:9px;font:800 22px/1.2 var(--titoli)}
+.compra--grande{background:var(--bosco);color:var(--foglio);padding:24px 20px;gap:12px;align-self:center;max-width:none}
+.compra--grande .compra__prezzo b{color:var(--evid);font-size:clamp(88px,11vw,150px)}
+.compra--grande .conto div{background:var(--evid);color:var(--inchiostro)}
+.compra--grande .conto b{color:var(--inchiostro);font-size:clamp(42px,5.4vw,72px)}
+.compra--grande .compra__bottone{background:var(--evid);color:var(--inchiostro);min-height:76px;font-size:clamp(25px,3vw,36px)}
+.compra--grande .compra__bottone:hover{background:#fff}
+.compra--grande :focus-visible{outline-color:var(--evid)}
+@media (min-width:980px){.offerta{grid-template-columns:minmax(0,5.5fr) minmax(0,6.5fr);gap:64px;padding-top:104px;padding-bottom:112px}.compra--grande{padding:36px 40px}}
+
+/* ---------- 8. Dubbi, fondo, barra ---------- */
+.dubbi{padding:64px var(--bordo) 72px}
+.dubbi h2{font-size:clamp(30px,3.6vw,46px);margin-bottom:18px}
+.dubbi details{border-top:1.5px solid var(--inchiostro);max-width:920px}
+.dubbi details:last-of-type{border-bottom:1.5px solid var(--inchiostro)}
+.dubbi summary{cursor:pointer;padding:14px 0;font:700 20px/1.25 var(--testo);min-height:52px}
+.dubbi details p{padding:0 0 16px;max-width:40em}
+.fondo{background:var(--bosco);color:var(--chiaro);padding:36px var(--bordo) 110px;font-size:15px;display:grid;gap:10px}
+.fondo img{height:32px;width:auto}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--evid);color:var(--inchiostro);box-shadow:0 -6px 24px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px var(--bordo) calc(8px + env(safe-area-inset-bottom))}
+.barra p{font-size:15px;line-height:1.15}
+.barra b{font:800 30px/1 var(--titoli);font-stretch:80%}
+.barra__conto{display:block;font-weight:700;font-variant-numeric:tabular-nums}
+.barra__bottone{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 24px;background:var(--bosco);color:var(--evid);font:800 21px/1 var(--titoli);font-stretch:88%;text-decoration:none;border-radius:4px;flex:none}
+.barra__bottone:hover{background:#000}
+@media (min-width:720px){.barra__conto{display:inline;margin-left:14px;font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.barra{display:none}}
+
+.orale__sotto{font:800 clamp(22px,2vw,28px)/1.1 var(--titoli);font-stretch:84%;margin:26px 0 8px;color:var(--evid)}
+.orale__testo .orale__nota{font-size:16px}

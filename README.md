@@ -5,8 +5,9 @@ Sito statico servito da GitHub Pages sul dominio `arsdocendi.it` (decisione D215
 ## Come si modifica
 
 1. Si cambia il contenuto in `sorgenti/pagine/` (una pagina per file; in testa, nei commenti, percorso, titolo e descrizione). Testata, piede, menu, icone e indirizzi comuni stanno in `componi.py`.
-2. Si compongono le pagine: `python3 componi.py`. Lo script deve dire `pagine composte: 8`.
+2. Si compongono le pagine: `python3 componi.py`. Lo script deve dire `pagine composte: 9`.
 3. Anteprima: `python3 -m http.server 8080`, poi `http://localhost:8080`.
+   Nella pagina di vendita `<!-- google: no -->` la tiene fuori dai motori di ricerca: si toglie quando si vende davvero.
 4. Commit e push su `main`: GitHub Pages pubblica da solo in un paio di minuti.
 
 Le pagine composte (`index.html`, `*/index.html`, `404.html`) si versionano: GitHub non costruisce niente.

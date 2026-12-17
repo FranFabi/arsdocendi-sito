@@ -8,6 +8,7 @@ Le pagine composte (index.html e <pagina>/index.html) si versionano: GitHub
 Pages le serve così come sono, senza nessuna costruzione dalla sua parte.
 Solo libreria standard.
 """
+import datetime
 import pathlib
 import re
 
@@ -153,7 +154,67 @@ def componi(sorgente):
     corpo = re.sub(r"\{pezzo:([\w-]+)\}", lambda m: (PEZZI / f"{m[1]}.html").read_text(encoding="utf-8").strip(), corpo)
     corpo = corpo.replace("{su}", su).replace("{piattaforma}", PIATTAFORMA).replace("{email}", EMAIL).replace("{contatti}", CONTATTI)
     titolo = meta["titolo"]
-    pagina = f"""<!doctype html>
+    if meta.get("modello") == "vendita":
+        pagina = vendita(meta, corpo, su)
+    else:
+        pagina = pagina_comune(meta, corpo, su, percorso)
+    uscita = RADICE / percorso / "index.html" if percorso else RADICE / "index.html"
+    if sorgente.stem == "404":
+        uscita = RADICE / "404.html"
+    uscita.parent.mkdir(parents=True, exist_ok=True)
+    uscita.write_text(pagina, encoding="utf-8")
+    return uscita
+
+
+MESI = "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split()
+
+
+def vendita(meta, corpo, su):
+    """Pagina di vendita: testata e piede suoi (stanno nel sorgente), CSS e JS propri.
+    Indirizzo di iscrizione, scadenza e prezzi si scrivono una volta sola, in testa
+    al sorgente: qui finiscono nel testo e negli attributi del <body>, dove li
+    legge il JS."""
+    quando = datetime.datetime.fromisoformat(meta["scadenza"])
+    giorno = f"{quando.day} {MESI[quando.month - 1]}"
+    valori = {
+        "iscrizione": meta["iscrizione"],
+        "prezzo_lancio": meta["prezzo_lancio"],
+        "prezzo_pieno": meta["prezzo_pieno"],
+        "scadenza_breve": giorno,
+        "scadenza_testo": f"{giorno} {quando.year} alle {quando:%H:%M}",
+    }
+    for chiave, valore in valori.items():
+        corpo = corpo.replace("{" + chiave + "}", valore)
+    # I commenti del sorgente sono appunti nostri: non escono nella pagina.
+    corpo = re.sub(r"[ \t]*<!--.*?-->\n?", "", corpo, flags=re.S)
+    # «google: no» in testa al sorgente: la pagina si apre, ma i motori non la mostrano.
+    robots = '<meta name="robots" content="noindex">\n' if meta.get("google") == "no" else ""
+    return f"""<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{meta['titolo']}</title>
+<meta name="description" content="{meta['descrizione']}">
+{robots}<link rel="icon" href="{su}assets/loghi/arsdocendi-sigillo.svg" type="image/svg+xml">
+<link rel="preload" href="{su}assets/fonts/BricolageGrotesque-titoli.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{su}assets/fonts/AtkinsonHyperlegibleNext-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{su}assets/concorso-2027.css">
+<script src="{su}assets/concorso-2027.js" defer></script>
+</head>
+<body data-scadenza="{meta['scadenza']}" data-prezzo-lancio="{meta['prezzo_lancio']}" data-prezzo-pieno="{meta['prezzo_pieno']}">
+<a class="salta" href="#iscrizione">Vai all'iscrizione</a>
+<main>
+{corpo.strip()}
+</main>
+</body>
+</html>
+"""
+
+
+def pagina_comune(meta, corpo, su, percorso):
+    titolo = meta["titolo"]
+    return f"""<!doctype html>
 <html lang="it">
 <head>
 <meta charset="utf-8">
@@ -177,12 +238,6 @@ def componi(sorgente):
 </body>
 </html>
 """
-    uscita = RADICE / percorso / "index.html" if percorso else RADICE / "index.html"
-    if sorgente.stem == "404":
-        uscita = RADICE / "404.html"
-    uscita.parent.mkdir(parents=True, exist_ok=True)
-    uscita.write_text(pagina, encoding="utf-8")
-    return uscita
 
 
 if __name__ == "__main__":
