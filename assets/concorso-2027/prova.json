@@ -1,0 +1,199 @@
+{
+ "domande": [
+  {
+   "area": "PED",
+   "area_nome": "Pedagogia",
+   "testo": "Quale caratteristica distingue il materiale didattico del metodo Montessori?",
+   "risposte": [
+    "Controlla l'errore: il bambino si corregge da solo.",
+    "È fatto di oggetti poveri trovati in casa o per strada.",
+    "È composto di doni geometrici dal valore simbolico.",
+    "È scelto di volta in volta dalla maestra con la classe."
+   ],
+   "giusta": 0,
+   "spiegazione": "Il materiale è strutturato e autocorrettivo: se il bambino sbaglia, per esempio, un cilindro non entra e lui se ne accorge. Gli oggetti poveri sono le cianfrusaglie delle Agazzi, i doni geometrici sono di Fröbel, e il materiale montessoriano non è improvvisato.",
+   "norma": "M. Montessori, The Montessori Method, cap. XII",
+   "lezione": "1.3",
+   "capitolo": "Montessori: ambiente, materiale e maestra",
+   "minuto": "6:56",
+   "secondi": 416,
+   "spezzone": null
+  },
+  {
+   "area": "PED",
+   "area_nome": "Pedagogia",
+   "testo": "Secondo l'art. 3, comma 4, del DPR 275/1999, da chi è elaborato il piano triennale dell'offerta formativa?",
+   "risposte": [
+    "Dal collegio dei docenti.",
+    "Dal consiglio d'istituto.",
+    "Dal dirigente scolastico.",
+    "Dalla giunta esecutiva del consiglio."
+   ],
+   "giusta": 0,
+   "spiegazione": "Il c. 4 dice che il piano è elaborato dal collegio dei docenti sulla base degli indirizzi del dirigente e approvato dal consiglio d'istituto. Il consiglio «elabora e adotta» solo gli indirizzi generali (D.Lgs. 297, art. 10, c. 1); il dirigente dà gli indirizzi, ma non elabora il piano; la giunta non ha compiti sul piano.",
+   "norma": "DPR 275/1999, art. 3, c. 4",
+   "lezione": "4.2",
+   "capitolo": "Il PTOF secondo il regolamento",
+   "minuto": "9:20",
+   "secondi": 560,
+   "spezzone": null
+  },
+  {
+   "area": "PSIPED",
+   "area_nome": "Psicopedagogia e inclusione",
+   "testo": "Che cos'è la zona di sviluppo prossimale?",
+   "risposte": [
+    "La distanza tra ciò che il bambino fa da solo e ciò che fa con un più esperto.",
+    "La distanza tra l'età cronologica del bambino e la sua età mentale effettiva.",
+    "L'insieme dei compiti che il bambino sa già svolgere da solo con sicurezza.",
+    "Il livello di prestazione raggiunto dal bambino nei test standardizzati."
+   ],
+   "giusta": 0,
+   "spiegazione": "La zona è lo spazio tra il livello di sviluppo attuale, ciò che si fa da solo, e il livello potenziale, ciò che si fa con una guida. Non coincide con ciò che si sa già fare, né con il punteggio a un test, né con il confronto tra età cronologica e mentale.",
+   "norma": "Treccani, «Apprendimento» (Pontecorvo), par. 4.2; Vygotskij, «Thinking and Speech», cap. 6",
+   "lezione": "2.2",
+   "capitolo": "La zona di sviluppo prossimale e lo scaffolding",
+   "minuto": "14:32",
+   "secondi": 872,
+   "spezzone": "2.2"
+  },
+  {
+   "area": "PSIPED",
+   "area_nome": "Psicopedagogia e inclusione",
+   "testo": "Che cosa si può dire dello scaffolding?",
+   "risposte": [
+    "È un sostegno costante, che l'alunno mantiene in tutto il percorso.",
+    "È un sostegno temporaneo, che si ritira quando l'alunno è autonomo.",
+    "È un sostegno che l'adulto fornisce soltanto nelle prove finali.",
+    "È un sostegno che il compagno più competente offre al posto dell'alunno."
+   ],
+   "giusta": 1,
+   "spiegazione": "Lo scaffolding è l'impalcatura che l'adulto costruisce per guidare chi è meno competente: con il tempo ne serve sempre meno, e si toglie quando l'alunno sta in piedi da solo. Un sostegno costante o sostitutivo impedirebbe di arrivare all'autonomia.",
+   "norma": "U-Stone, «The Metaphor of Scaffolding» (1998)",
+   "lezione": "2.2",
+   "capitolo": "La zona di sviluppo prossimale e lo scaffolding",
+   "minuto": "14:32",
+   "secondi": 872,
+   "spezzone": "2.2"
+  },
+  {
+   "area": "PSIPED",
+   "area_nome": "Psicopedagogia e inclusione",
+   "testo": "Secondo la legge 170/2010, in quali condizioni si manifestano i DSA?",
+   "risposte": [
+    "Capacità cognitive ridotte, assenza di patologie neurologiche e deficit sensoriali.",
+    "Capacità cognitive adeguate, in presenza di lievi patologie neurologiche associate.",
+    "Capacità cognitive adeguate, assenza di patologie neurologiche e deficit sensoriali.",
+    "Capacità cognitive adeguate, in presenza di deficit sensoriali non gravi."
+   ],
+   "giusta": 2,
+   "spiegazione": "L'art. 1, c. 1, richiede capacità cognitive adeguate e assenza sia di patologie neurologiche sia di deficit sensoriali. Le altre risposte alterano una delle tre condizioni.",
+   "norma": "L. 170/2010, art. 1, c. 1",
+   "lezione": "2.5",
+   "capitolo": "La L. 170/2010 e i quattro DSA",
+   "minuto": "7:34",
+   "secondi": 454,
+   "spezzone": null
+  },
+  {
+   "area": "METID",
+   "area_nome": "Metodologia e didattica",
+   "testo": "Un insegnante somministra una prova a scelta multipla e usa le risposte della classe per decidere su quale argomento tornare nella lezione successiva. Che funzione svolge questa valutazione?",
+   "risposte": [
+    "Formativa, perché i risultati servono a regolare l'insegnamento mentre è in corso.",
+    "Sommativa, perché la prova a scelta multipla produce un punteggio per ogni alunno.",
+    "Certificativa, perché la prova attesta il livello raggiunto da ciascun alunno.",
+    "Predittiva, perché la prova anticipa i risultati futuri degli alunni nel corso."
+   ],
+   "giusta": 0,
+   "spiegazione": "La funzione dipende dall'uso che si fa dei risultati, non dal tipo di prova: qui servono a cambiare la lezione successiva, quindi la valutazione è formativa. Le altre funzioni presuppongono un bilancio, una certificazione o una previsione, che nel caso descritto non ci sono.",
+   "norma": "Treccani, voce «Valutazione» (Enciclopedia Italiana, VII Appendice, 2007); DM 221/2025, Allegato, p. 51",
+   "lezione": "3.6",
+   "capitolo": "Le funzioni: formativa, sommativa, normativa",
+   "minuto": "1:05",
+   "secondi": 65,
+   "spezzone": null
+  },
+  {
+   "area": "METID",
+   "area_nome": "Metodologia e didattica",
+   "testo": "Che cosa caratterizza l'effetto Pigmalione?",
+   "risposte": [
+    "Un elemento non pertinente dell'alunno influenza il voto dato alla prova.",
+    "Il voto è influenzato da prove corrette subito prima o subito dopo.",
+    "I giudizi precedenti rendono quasi immutabile il giudizio sull'alunno.",
+    "Le previsioni dell'insegnante producono comportamenti coerenti con esse."
+   ],
+   "giusta": 3,
+   "spiegazione": "L'effetto Pigmalione è la profezia che si autoavvera: le predizioni dell'insegnante sul successo o insuccesso dell'allievo portano a comportamenti, spesso inconsapevoli, coerenti con quelle previsioni.",
+   "norma": "Dispensa Università di Trieste, p. 17",
+   "lezione": "3.6",
+   "capitolo": "Le distorsioni del giudizio",
+   "minuto": "16:57",
+   "secondi": 1017,
+   "spezzone": null
+  },
+  {
+   "area": "METID",
+   "area_nome": "Metodologia e didattica",
+   "testo": "Secondo l'Allegato al DM 221/2025, che cosa è prescrittivo?",
+   "risposte": [
+    "Le competenze attese, gli obiettivi generali del processo formativo e gli obiettivi specifici di apprendimento.",
+    "Le conoscenze, gli obiettivi generali del processo formativo e gli obiettivi specifici di apprendimento di ogni disciplina.",
+    "Le competenze attese, le conoscenze e gli obiettivi generali del processo formativo.",
+    "Le conoscenze, le competenze attese e gli obiettivi specifici di apprendimento previsti per ogni singola disciplina."
+   ],
+   "giusta": 0,
+   "spiegazione": "Il testo parla di prescrittività quanto alla definizione delle competenze attese, degli obiettivi generali del processo formativo e degli obiettivi specifici di apprendimento. Le conoscenze sono suggerimenti: le risposte che le includono sono sbagliate.",
+   "norma": "Allegato al DM 221/2025, Organizzazione del curricolo, GU p. 50",
+   "lezione": "3.1",
+   "capitolo": "Come è fatto il documento",
+   "minuto": "7:56",
+   "secondi": 476,
+   "spezzone": null
+  },
+  {
+   "area": "ING",
+   "area_nome": "Inglese B2",
+   "testo": "Choose the correct option to complete the following sentence\nIf she ___ the instructions carefully, she wouldn't have made so many mistakes.",
+   "risposte": [
+    "had read",
+    "read",
+    "has read",
+    "would read"
+   ],
+   "giusta": 0,
+   "spiegazione": "È un'ipotesi sul passato che non si è realizzata (terzo tipo): dopo «if» serve il past perfect, «had read», e nell'altra parte «would have + participio». Le altre forme non completano la struttura.",
+   "norma": "regola: periodo ipotetico",
+   "lezione": "5.1",
+   "capitolo": "La grammatica che torna",
+   "minuto": "13:44",
+   "secondi": 824,
+   "spezzone": null
+  },
+  {
+   "area": "DIG",
+   "area_nome": "Competenze digitali",
+   "testo": "Una scuola vuole usare un sistema di IA che valuta i risultati di apprendimento degli studenti. Come lo classifica l'AI Act?",
+   "risposte": [
+    "Sistema vietato, perché rientra tra le pratiche proibite dell'art. 5",
+    "Sistema a rischio limitato, soggetto al dovere di trasparenza dell'art. 50",
+    "Sistema ad alto rischio, perché rientra tra i casi dell'Allegato III",
+    "Sistema a rischio minimo, per cui si consigliano codici di condotta"
+   ],
+   "giusta": 2,
+   "spiegazione": "Valutare i risultati dell'apprendimento è uno dei quattro casi di alto rischio dell'Allegato III. Il divieto dell'art. 5 riguarda per esempio il riconoscimento delle emozioni, e le altre due categorie sono per sistemi con rischi minori.",
+   "norma": "AI Act, art. 6 e All. III, punto 3, lett. b)",
+   "lezione": "6.2",
+   "capitolo": "L'AI Act e la scuola",
+   "minuto": "7:55",
+   "secondi": 475,
+   "spezzone": null
+  }
+ ],
+ "spezzoni": {
+  "2.2": "5tI6hrOcdmQ",
+  "0.2": "4NSxWYQfTRM",
+  "8.2": "m7lO_kUI3Bo"
+ }
+}

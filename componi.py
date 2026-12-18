@@ -199,7 +199,7 @@ def vendita(meta, corpo, su):
 {robots}<link rel="icon" href="{su}assets/loghi/arsdocendi-sigillo.svg" type="image/svg+xml">
 <link rel="preload" href="{su}assets/fonts/BricolageGrotesque-titoli.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{su}assets/fonts/AtkinsonHyperlegibleNext-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{su}assets/concorso-2027.css">
+<link rel="stylesheet" href="{su}assets/concorso-2027.css?v=4">
 <script src="{su}assets/concorso-2027.js" defer></script>
 </head>
 <body data-scadenza="{meta['scadenza']}" data-prezzo-lancio="{meta['prezzo_lancio']}" data-prezzo-pieno="{meta['prezzo_pieno']}">

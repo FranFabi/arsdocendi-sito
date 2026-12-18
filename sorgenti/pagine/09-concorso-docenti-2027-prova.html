@@ -1,0 +1,96 @@
+<!-- percorso: concorso-docenti-2027/prova/ -->
+<!-- titolo: Concorso docenti 2027: prova gratuita, 10 domande in 20 minuti · Ars Docendi -->
+<!-- descrizione: Dieci domande divise come nella prova scritta del concorso docenti 2027, venti minuti, senza registrazione. Alla fine vedi il punteggio area per area e la spiegazione di ogni errore. -->
+<!-- modello: vendita -->
+<!-- iscrizione: ../ -->
+<!-- scadenza: 2026-12-30T23:59:00+01:00 -->
+<!-- prezzo_lancio: 169 -->
+<!-- prezzo_pieno: 199 -->
+<!-- invito: no -->
+<!-- google: no -->
+
+<!-- La prova gratuita (piano-lancio.md §3.1, testi in testi-lancio.md §8, repository arsdocendi).
+     «iscrizione» qui è la pagina di vendita: dalla prova non si paga, si va al corso.
+     Scadenza e prezzi devono restare uguali a quelli di 08-concorso-docenti-2027.html.
+     Le domande non stanno qui: le scrive in assets/concorso-2027/prova.json lo script
+     scripts/concorso-docenti-prova.py del repository arsdocendi. -->
+
+<header class="capo">
+  <a href="{su}"><img src="{su}assets/loghi/arsdocendi-chiaro-solo-nome.svg" alt="Ars Docendi" width="128" height="36"></a>
+  <a class="capo__accedi" href="{su}concorso-docenti-2027/">Il corso</a>
+</header>
+
+<section class="prova" id="prova" aria-live="polite">
+
+  <div class="prova__schermo" id="inizio">
+    <p class="primo__chi">Concorso docenti 2027 · Prova gratuita</p>
+    <h1>10 domande, 20 minuti. <span>Quanto prendi oggi?</span></h1>
+    <p class="prova__sotto">Divise come nel bando: pedagogia, psicopedagogia, metodologia, inglese e digitale. Non serve registrarsi.</p>
+    <button class="prova__via" type="button" id="comincia" hidden>Comincia</button>
+    <p class="prova__senza" id="senza-js">Per fare la prova serve JavaScript attivo nel browser.</p>
+    <p class="prova__nota">Le domande sono nostre, scritte sul programma del DM 214/2026. Non sono quelle del Ministero.</p>
+  </div>
+
+  <div class="prova__schermo" id="domande" hidden>
+    <div class="prova__testa">
+      <p id="quale">Domanda 1 di 10</p>
+      <p class="prova__tempo" role="timer" aria-label="Tempo che resta"><span id="tempo">20:00</span></p>
+    </div>
+    <div class="prova__righe" aria-hidden="true"><span id="avanzamento"></span></div>
+    <fieldset class="prova__domanda">
+      <legend id="testo"></legend>
+      <div id="risposte" class="prova__risposte"></div>
+    </fieldset>
+    <div class="prova__passi">
+      <button type="button" class="prova__indietro" id="indietro">Indietro</button>
+      <button type="button" class="prova__avanti" id="avanti">Avanti</button>
+    </div>
+  </div>
+
+  <div class="prova__schermo" id="risultato" hidden>
+    <p class="primo__chi">Il tuo risultato</p>
+    <h1 id="voto"></h1>
+    <p class="prova__punti" id="punti"></p>
+    <p class="prova__nota">Si conta come al concorso del 2023: 2 punti per ogni risposta giusta, nessuna penalità. I criteri del 2027 non sono ancora usciti.</p>
+    <p class="prova__frase" id="frase"></p>
+    <p class="prova__scaduto" id="scaduto" hidden>Tempo scaduto. Vediamo com'è andata.</p>
+
+    <h2 class="prova__titoletto">Area per area</h2>
+    <ul class="prova__aree" id="aree"></ul>
+
+    <h2 class="prova__titoletto" id="t-errori">Le risposte, una per una</h2>
+    <ol class="prova__errori" id="errori"></ol>
+
+    <p class="prova__onesta">Dieci domande non prevedono il voto dello scritto: ti mostrano dove si perdono i punti.</p>
+  </div>
+</section>
+
+<section class="offerta" id="dopo" hidden aria-labelledby="t-dopo">
+  <div>
+    <h2 id="t-dopo">Nel corso ne trovi 2.520 così, e dieci simulazioni intere.</h2>
+    <ul class="offerta__lista">
+      <li>Ogni domanda con la spiegazione, la fonte e il minuto di video</li>
+      <li>42 videolezioni, ognuna con scheda PDF</li>
+      <li>10 simulazioni da 50 quesiti in 100 minuti, divise come nel bando</li>
+      <li>Il metodo per l'orale e 3 correzioni della tua lezione simulata</li>
+    </ul>
+  </div>
+  <div class="compra compra--grande" id="iscrizione">
+    <p class="compra__prezzo"><s class="solo-lancio"><span class="nascosto">Prezzo pieno </span>{prezzo_pieno}&nbsp;€</s><b><span data-prezzo>{prezzo_lancio}</span>&nbsp;€</b></p>
+    <p class="compra__fino solo-lancio">Prezzo di lancio fino al {scadenza_testo}</p>
+    <div class="conto solo-lancio" data-conto-blocco role="timer" aria-label="Tempo che resta al prezzo di lancio" hidden>
+      <div><b data-conto="g">00</b><span>giorni</span></div><div><b data-conto="h">00</b><span>ore</span></div><div><b data-conto="m">00</b><span>minuti</span></div><div><b data-conto="s">00</b><span>secondi</span></div>
+    </div>
+    <a class="compra__bottone" href="{iscrizione}">Vai al corso</a>
+    <p class="compra__nota">Con carta o PayPal. Rimborso entro 48 ore se non ti convince.</p>
+  </div>
+</section>
+
+<footer class="fondo">
+  <img src="{su}assets/loghi/arsdocendi-chiaro-solo-nome.svg" alt="Ars Docendi" width="128" height="36" loading="lazy">
+  <p>Il corso è sulla piattaforma di Ars Docendi.</p>
+  <p><a href="https://formazione.arsdocendi.it/admin/tool/policy/viewall.php">Privacy e cookie</a> · <a href="#" data-rivedi-cookie>Rivedi le tue scelte sui cookie</a> · <a href="mailto:{email}">{email}</a></p>
+</footer>
+
+<script src="{su}assets/consenso.js?v=2" defer></script>
+<script src="{su}assets/concorso-prova.js?v=4" defer></script>
