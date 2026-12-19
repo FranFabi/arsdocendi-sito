@@ -14,6 +14,6 @@ Le pagine composte (`index.html`, `*/index.html`, `404.html`) si versionano: Git
 
 ## Regole
 
-- Nessun servizio esterno: niente Google Fonts, CDN, statistiche o moduli che inviano dati. Il sito non usa cookie.
+- Nessun servizio esterno: niente Google Fonts, CDN, statistiche o moduli che inviano dati. Il sito non usa cookie. **Eccezione:** le pagine del corso concorso docenti (`concorso-docenti-2027/`) caricano `assets/consenso.js`, con il riquadro dei cookie e, solo dopo il sì, Google Analytics e il pixel di Meta (piano-lancio.md §6 nel repository arsdocendi).
 - Colori e caratteri vengono dal brand (`assets/sito.css`); caratteri e loghi sono copie di quelli del repository `arsdocendi`.
 - I numeri della home si rileggono con `scripts/conta-numeri-sito.php` del repository `arsdocendi`: niente numeri a occhio.

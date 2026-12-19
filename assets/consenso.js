@@ -9,19 +9,25 @@
 //
 // Le pagine segnalano i passi con: window.adPasso('prova_finita'), ('clic_iscriviti'), ('cassa_aperta'),
 // ('pagamento', {valore: 169, ordine: '…'}).
+//
+// Ogni evento del pixel di Meta porta un identificativo, e una copia con lo stesso identificativo parte verso
+// il server (local/cassa/evento.php), che la manda a Meta: Meta tiene il primo e scarta il doppione.
+// Il pagamento non si copia: lo manda la cassa, con il numero d'ordine PayPal come identificativo
+// (formazione/contenuti/concorso-docenti/tracciamento.md, nel repository arsdocendi).
 (function () {
   'use strict';
-  var GA = '';    // Google Analytics 4, «G-…»: lo dà l'account Google scelto da Frank (passo 6)
-  var ADS = '';   // Google Ads, «AW-…», per contare le vendite nelle campagne (passo 10)
-  var META = '';  // Pixel di Meta: lo dà l'account Facebook nuovo (passo 10)
+  var GA = 'G-NQ66C3CM8L';      // Google Analytics 4, proprietà arsdocendi.it
+  var ADS = '';                 // vuoto apposta: le conversioni di Google Ads arrivano da Analytics (col codice AW- si conterebbero due volte)
+  var META = '1113318001764733';  // pixel di Meta, dataset «Ars Docendi»
   var GIORNI = 182;
   var INFORMATIVA = 'https://formazione.arsdocendi.it/admin/tool/policy/viewall.php';
   var locale = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var nessuno = !GA && !ADS && !META;
+  var SERVER = (locale ? 'https://localhost:8443' : 'https://formazione.arsdocendi.it') + '/local/cassa/evento.php';
 
   /* ---------- L'etichetta della campagna, fino alla cassa ---------- */
   var qui = new URLSearchParams(location.search), etichetta = new URLSearchParams();
-  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { if (qui.get(k)) etichetta.set(k, qui.get(k)); });
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'fbclid'].forEach(function (k) { if (qui.get(k)) etichetta.set(k, qui.get(k)); });
   function porta(a) {
     if (!etichetta.toString() || !/concorso-docenti-2027|local\/cassa/.test(a.href)) return;
     var u = new URL(a.href, location.href);
@@ -43,7 +49,32 @@
 
   /* ---------- I contatori, solo dopo il sì ---------- */
   var coda = [], acceso = {g: false, m: false};
-  function carica(src) { var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); }
+  function carica(src) { var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); return s; }
+
+  /* ---------- Meta: identificativo di ogni evento e copia dal server ---------- */
+  function nuovoId() { return 'ad.' + Date.now() + '.' + Math.random().toString(36).slice(2, 10); }
+  function cookie(nome) { var m = document.cookie.match(new RegExp('(?:^|; )' + nome + '=([^;]*)')); return m ? m[1] : undefined; }
+  // La copia parte solo dopo che lo script del pixel è caricato (onload + 300 ms, al massimo 4 secondi):
+  // se arriva prima, Meta conta due volte.
+  var pixelPronto = false, copie = [];
+  function prontoPixel() { if (pixelPronto) return; pixelPronto = true; copie.splice(0).forEach(spedisci); }
+  function spedisci(c) {
+    c.fbp = cookie('_fbp'); c.fbc = cookie('_fbc');
+    try {
+      fetch(SERVER, {method: 'POST', body: JSON.stringify(c), keepalive: true, mode: 'cors', credentials: 'omit',
+        headers: {'Content-Type': 'text/plain'}}).catch(function () {});
+    } catch (e) { /* la copia non deve mai rompere la pagina */ }
+    if (locale) console.log('[copia al server]', c.nome, c.eventId);
+  }
+  function copia(nome, id, dati) {
+    var c = {nome: nome, eventId: id, url: location.href, dati: dati || {}};
+    if (pixelPronto) spedisci(c); else copie.push(c);
+  }
+  function traccia(nome, dati, id, server) {
+    var tipo = nome === 'ClicIscriviti' ? 'trackCustom' : 'track';
+    window.fbq(tipo, nome, dati || {}, {eventID: id});
+    if (server) copia(nome, id, dati);
+  }
   function accendi(c) {
     if (c.g && (GA || ADS) && !acceso.g) {
       acceso.g = true;
@@ -60,8 +91,10 @@
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[]}(window,document);
       /* eslint-enable */
       window.fbq('init', META);
-      window.fbq('track', 'PageView');
-      carica('https://connect.facebook.net/it_IT/fbevents.js');
+      traccia('PageView', {}, nuovoId(), true);
+      var px = carica('https://connect.facebook.net/it_IT/fbevents.js');
+      px.onload = function () { setTimeout(prontoPixel, 300); };
+      setTimeout(prontoPixel, 4000);
     }
     coda.splice(0).forEach(function (p) { manda(p[0], p[1]); });
   }
@@ -78,7 +111,9 @@
     }
     if (acceso.m && window.fbq) {
       var f = dati.valore ? {value: dati.valore, currency: 'EUR'} : {};
-      if (/^[A-Z]/.test(FACEBOOK[nome])) window.fbq(FACEBOOK[nome] === 'ClicIscriviti' ? 'trackCustom' : 'track', FACEBOOK[nome], f);
+      // Il pagamento usa il numero d'ordine PayPal, lo stesso che manda la cassa: niente copia dal browser.
+      if (nome === 'pagamento' && dati.ordine) traccia('Purchase', f, String(dati.ordine), false);
+      else if (FACEBOOK[nome] && nome !== 'pagamento') traccia(FACEBOOK[nome], f, nuovoId(), true);
     }
     if (locale) console.log('[passo]', nome, dati);
   }
@@ -113,7 +148,7 @@
       '<div class="consenso__box">' +
       '<button type="button" class="consenso__x" aria-label="Chiudi senza accettare">×</button>' +
       '<p class="consenso__t" id="consenso-t">Questo sito utilizza i cookie</p>' +
-      '<p>Utilizziamo cookie tecnici e, con il tuo consenso, cookie di terze parti per statistiche e pubblicità. Cliccando su «Accetta» acconsenti al loro uso. Chiudendo il banner con la X continui senza accettare.</p>' +
+      '<p>Utilizziamo cookie tecnici e, con il tuo consenso, cookie di terze parti per statistiche e pubblicità. Cliccando su «Accetta» acconsenti al loro uso. Chiudendo il banner con la X continui senza accettare. Se acquisti il corso, i dati dell\'acquisto (importo e, in forma cifrata, email e nome) vengono comunicati a Meta per misurare le inserzioni.</p>' +
       '<div class="consenso__scegli" hidden>' +
       '<label><input type="checkbox" name="g"> Google: visite e annunci (Analytics, Ads, YouTube)</label>' +
       '<label><input type="checkbox" name="m"> Meta: annunci su Facebook e Instagram</label>' +
