@@ -5,7 +5,7 @@
 //
 // Regole: niente si conta prima del sì; la X chiude senza accettare; chi rifiuta non rivede il riquadro per
 // sei mesi; la scelta sta in un cookie tecnico su .arsdocendi.it, così vale anche sulla cassa.
-// L'etichetta della campagna (utm_*) non usa cookie: viaggia nei collegamenti verso la cassa.
+// L'etichetta della campagna (utm_*) e il codice sconto (?codice=) non usano cookie: viaggiano nei collegamenti verso la cassa.
 //
 // Le pagine segnalano i passi con: window.adPasso('prova_finita'), ('clic_iscriviti'), ('cassa_aperta'),
 // ('pagamento', {valore: 169, ordine: '…'}).
@@ -27,7 +27,7 @@
 
   /* ---------- L'etichetta della campagna, fino alla cassa ---------- */
   var qui = new URLSearchParams(location.search), etichetta = new URLSearchParams();
-  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'fbclid'].forEach(function (k) { if (qui.get(k)) etichetta.set(k, qui.get(k)); });
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'fbclid', 'codice'].forEach(function (k) { if (qui.get(k)) etichetta.set(k, qui.get(k)); });
   function porta(a) {
     if (!etichetta.toString() || !/concorso-docenti-2027|local\/cassa/.test(a.href)) return;
     var u = new URL(a.href, location.href);
