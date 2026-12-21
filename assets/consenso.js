@@ -17,7 +17,8 @@
 (function () {
   'use strict';
   var GA = 'G-NQ66C3CM8L';      // Google Analytics 4, proprietà arsdocendi.it
-  var ADS = '';                 // vuoto apposta: le conversioni di Google Ads arrivano da Analytics (col codice AW- si conterebbero due volte)
+  var ADS = 'AW-756371357';     // tag di Google Ads (D263): in Ads sono principali solo le sue conversioni, così non si contano due volte
+  var ADS_CONV = {prova_finita: '3mZ_CMzWxtEdEJ2f1egC', clic_iscriviti: 'wFOOCMnWxtEdEJ2f1egC', pagamento: 'GSqpCPW9xNEdEJ2f1egC'};
   var META = '1113318001764733';  // pixel di Meta, dataset «Ars Docendi»
   var GIORNI = 182;
   var INFORMATIVA = 'https://formazione.arsdocendi.it/admin/tool/policy/viewall.php';
@@ -108,6 +109,15 @@
       if (dati.valore) { g.value = dati.valore; g.currency = 'EUR'; }
       if (dati.ordine) g.transaction_id = dati.ordine;
       window.gtag('event', GOOGLE[nome] || nome, g);
+      // Il numero d'ordine evita che Ads conti due volte lo stesso acquisto se la pagina si ricarica.
+      if (ADS && ADS_CONV[nome]) {
+        var a = {send_to: ADS + '/' + ADS_CONV[nome]};
+        if (nome === 'pagamento') {
+          if (dati.valore) { a.value = dati.valore; a.currency = 'EUR'; }
+          if (dati.ordine) a.transaction_id = String(dati.ordine);
+        }
+        window.gtag('event', 'conversion', a);
+      }
     }
     if (acceso.m && window.fbq) {
       var f = dati.valore ? {value: dati.valore, currency: 'EUR'} : {};
