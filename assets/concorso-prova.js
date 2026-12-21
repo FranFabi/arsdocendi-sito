@@ -27,11 +27,13 @@
     batti();
     mostra('domande');
     disegna();
+    if (window.adMisura) window.adMisura('prova_inizio');
   });
 
   function disegna() {
     var q = dati.domande[ora], n = dati.domande.length;
     $('quale').textContent = 'Domanda ' + (ora + 1) + ' di ' + n + ' · ' + q.area_nome;
+    if (window.adMisura) window.adMisura('domanda_' + (ora + 1));
     $('avanzamento').style.width = ((ora + 1) / n * 100) + '%';
     $('testo').textContent = q.testo.replace(/^Choose the correct option to complete the following sentence\n/, 'Choose the correct option to complete the sentence:\n');
     var box = $('risposte');
@@ -41,7 +43,7 @@
       l.className = 'prova__risposta';
       var c = document.createElement('input');
       c.type = 'radio'; c.name = 'r'; c.value = i; c.checked = scelte[ora] === i;
-      c.addEventListener('change', function () { scelte[ora] = i; });
+      c.addEventListener('change', function () { scelte[ora] = i; if (window.adMisura) window.adMisura('risposta_' + (ora + 1)); });
       var t = document.createElement('span');
       t.textContent = r;
       l.appendChild(c); l.appendChild(t);
@@ -55,6 +57,7 @@
   $('avanti').addEventListener('click', function () {
     if (ora < dati.domande.length - 1) { ora++; disegna(); window.scrollTo(0, 0); return; }
     var vuote = scelte.filter(function (s) { return s === null; }).length;
+    if (vuote && window.adMisura) window.adMisura('consegna_con_vuote', vuote);
     if (vuote && !confirm('Hai lasciato ' + vuote + (vuote === 1 ? ' domanda' : ' domande') + ' senza risposta. Consegni lo stesso?')) return;
     consegna(false);
   });
@@ -135,5 +138,6 @@
     $('dopo').hidden = false;
     mostra('risultato');
     if (window.adPasso) window.adPasso('prova_finita', {giuste: giuste});
+    if (window.adMisura) window.adMisura(scaduto ? 'consegna_scaduto' : 'consegna', giuste);
   }
 })();
