@@ -138,7 +138,7 @@ def piede(su):
         </ul>
       </div>
     </div>
-    <p class="piede__fondo">© 2026 Ars Docendi · Life Training S.r.l. · Piazza Impastato 3, 87100 Cosenza · P. IVA e C.F. 03611680780</p>
+    <p class="piede__fondo">© 2026 Ars Docendi · Life Training S.r.l. · Piazza Impastato 3, 87100 Cosenza · P. IVA e C.F. 03611680780 · Ente accreditato MIM per la formazione del personale della scuola</p>
   </div>
 </footer>"""
 
@@ -199,7 +199,7 @@ def vendita(meta, corpo, su):
 {robots}<link rel="icon" href="{su}assets/loghi/arsdocendi-sigillo.svg" type="image/svg+xml">
 <link rel="preload" href="{su}assets/fonts/BricolageGrotesque-titoli.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{su}assets/fonts/AtkinsonHyperlegibleNext-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{su}assets/concorso-2027.css?v=4">
+<link rel="stylesheet" href="{su}assets/concorso-2027.css?v=5">
 <script src="{su}assets/concorso-2027.js" defer></script>
 </head>
 <body data-scadenza="{meta['scadenza']}" data-prezzo-lancio="{meta['prezzo_lancio']}" data-prezzo-pieno="{meta['prezzo_pieno']}">
